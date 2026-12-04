@@ -1,8 +1,14 @@
 --// Variables
 
+local versionNumber = "0.01"
+
 local totalTracks = 0
 local currentTrack = 1
 local trackTable = {}
+local volume = 3
+
+local lastEvent
+local volumeMode = false
 
 local musicDir = "/SCRIPTS/TOOLS/POCKETMUSIC"
 
@@ -23,7 +29,7 @@ local function playTrack()
     local trackFile = trackTable[currentTrack]
     if trackFile then
         flushAudio()
-        playFile(string.format("%s/%s", musicDir, trackFile))
+        playFile(string.format("%s/%s", musicDir, trackFile), volume)
     end
 end
 
@@ -36,17 +42,36 @@ local function updateTrackSelection(direction)
     end
 end
 
-local function onEvent(event)
+local function drawScreen()
     lcd.clear()
-    lcd.drawText(10, 10, trackTable[currentTrack])
+
+    lcd.drawText(5, 10, string.format("PocketMusic v%s", versionNumber))
+    lcd.drawText(5, 20, string.format("Now Playing: %s", string.sub(trackTable[currentTrack] or "robot.wav", 1, 10)))
+
+    local txVoltage = getValue("RxBt")
+    lcd.drawText(5, 50, string.format("Vol: %s Battery: %sv", volume, txVoltage))
+end
+
+local function DefaultInteraction()
+    playHaptic(60, 10)
+    playTone(2200, 60, 10)
+end
+
+local function onEvent(event)
+    drawScreen()
 
     if event == EVT_ENTER_BREAK then
         playTrack()
+        DefaultInteraction()    
     elseif event == EVT_ROT_LEFT then
         updateTrackSelection(-1)
+        DefaultInteraction()
     elseif event == EVT_ROT_RIGHT then
-        updateTrackSelection(1)    
+        updateTrackSelection(1)
+        DefaultInteraction()
     end
+
+    lastEvent = event
 end
 
 local function main(event) -- everything is handled here
