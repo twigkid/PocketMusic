@@ -46,15 +46,17 @@ local function drawScreen()
     lcd.clear()
 
     lcd.drawText(5, 10, string.format("PocketMusic v%s", versionNumber))
-    lcd.drawText(5, 20, string.format("Now Playing: %s", string.sub(trackTable[currentTrack] or "robot.wav", 1, 10)))
+    lcd.drawText(5, 20, string.format("Now Playing: %s", string.sub(string.gsub(trackTable[currentTrack] or "None", ".wav", ""), 1, 10)))
+    lcd.drawText(5, 30, string.format("(%s/%s)", currentTrack, totalTracks))
 
     local txVoltage = getValue("RxBt")
     lcd.drawText(5, 50, string.format("Vol: %s Battery: %sv", volume, txVoltage))
 end
 
 local function DefaultInteraction()
-    playHaptic(60, 10)
-    playTone(2200, 60, 10)
+    
+    playHaptic(10, 0)
+    playTone(2250, 60, 10)
 end
 
 local function onEvent(event)
