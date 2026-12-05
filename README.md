@@ -1,7 +1,7 @@
 <img width="200" height="200" alt="pocketMusic" src="https://github.com/user-attachments/assets/0c95cca6-c5b3-4495-8937-5bff472385f4" />  
 
 # Pocket Music
-An experimental .wav player script for the RadioMaster Pocket.
+An experimental .wav music player script for the RadioMaster Pocket.
 Tested on EdgeTX (2.10.0-selfbuild)
 
 # Important Notices
