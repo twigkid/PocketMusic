@@ -4,8 +4,6 @@
 An experimental .wav music player script for the RadioMaster Pocket.
 Tested on EdgeTX (2.10.0-selfbuild)
 
-<img width="253" height="122" alt="Screenshot 2026-12-05 010451" src="https://github.com/user-attachments/assets/cf0fdc81-36eb-4292-b6ff-7af25dcd45d0" />
-
 # Important Notices
 EdgeTX can only play .wav files with a sample rate of up to **32kz**  
 .wav files appear to be limited by the firmware to roughly **5 minutes** in length before they start skipping  
