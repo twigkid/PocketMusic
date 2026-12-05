@@ -1,4 +1,4 @@
-# Pocket Music (PROOF OF CONCEPT / WIP)
+# Pocket Music
 An experimental .wav player script for the Radio Master Pocket  
 Tested on EdgeTX (2.10.0-selfbuild)
 
