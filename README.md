@@ -1,13 +1,18 @@
 # Pocket Music
-An experimental .wav player script for the RadioMaster Pocket  
+An experimental .wav player script for the RadioMaster Pocket.
 Tested on EdgeTX (2.10.0-selfbuild)
+
+# Important Notices
+EdgeTX can only play .wav files with a sample rate of **32kz**  
+.wav files appear to be limited by the firmware to roughly **5 minutes** in length before they start skipping  
+**Please ensure** that any .wav files you intend to use are less than or have been shortened to **5 minutes or less**.
 
 # Instructions
 It's incredibly easy to setup & use PocketMusic!  
 Simply, follow the steps below and you'll be listing to your favourite songs whilst enjoying your favourite RC Aircraft.
 
 1. Download "PocketPlayer.lua"
-2. Place "PocketPlayer.lua" into /SCRIPTS/TOOLS
+2. Place "PocketPlayer.lua" into /SCRIPTS/TOOLS on your SD Card
 3. Create a folder under /SCRIPTS/TOOLS called "PocketMusic"
 4. Use a program like Audacity to convert your music into a mono 32kz, 16-bit .wav file
 5. Run the script
