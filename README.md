@@ -18,4 +18,5 @@ Simply, follow the steps below and you'll be listing to your favourite songs whi
 2. Place "PocketPlayer.lua" into /SCRIPTS/TOOLS on your SD Card
 3. Create a folder under /SCRIPTS/TOOLS called "PocketMusic"
 4. Use a program like Audacity to convert your music into a mono 32kz, 16-bit .wav file
-5. Run the script
+5. Place your converted music into the PocketMusic folder on the SD Card
+6. Run the script
